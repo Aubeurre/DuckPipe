@@ -10,7 +10,7 @@ namespace DuckPipe
         ///  The main entry point for the application.
         /// </summary>
         /// 
-        public static readonly string CurrentVersion = "2.0.7";
+        public static readonly string CurrentVersion = "2.0.8";
 
         [STAThread]
         static void Main()

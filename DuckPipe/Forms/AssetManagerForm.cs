@@ -21,6 +21,7 @@ namespace DuckPipe
     public partial class AssetManagerForm : Form
     {
         private string selectedNodePath = null!;
+        private Label lblEnvironment;
 
         #region MAIN PROC  - CLEANED -
         public AssetManagerForm()
@@ -41,6 +42,33 @@ namespace DuckPipe
             ProductionService.setPipeEnvVar();
 
             this.Text = $"DuckPipe v{Program.CurrentVersion} . Running on {ProductionService.GetProductionRootPath()}";
+            bool isOnServer = ProductionService.CheckIfOnServer(ProductionService.GetProductionRootPath());
+
+            if (isOnServer)
+                LogService.EchoInfoLog($"Connected to server: {ProductionService.GetProductionRootPath()}");
+            else
+                LogService.EchoInfoLog($"Running in local mode: {ProductionService.GetProductionRootPath()}");
+
+            UpdateEnvironmentBanner();
+        }
+        private void UpdateEnvironmentBanner()
+        {
+            if (ProductionService.CheckIfOnServer(ProductionService.GetProductionRootPath()))
+                return;
+
+            lblEnvironment = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 32,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Arial", 10, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.Red,
+                Text = "MODE LOCAL — ATTENTION, VOUS NE TRAVAILLEZ PAS SUR LE SERVEUR"
+            };
+
+            this.Controls.Add(lblEnvironment);
+            lblEnvironment.BringToFront();
         }
 
         public void WriteLog(string message)
