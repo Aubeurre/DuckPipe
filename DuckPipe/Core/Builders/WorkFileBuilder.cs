@@ -97,7 +97,7 @@ namespace DuckPipe.Core.Builders
             if (deptUpper == "LAYOUT")
             {
                 refNodes.Add(Path.Combine(NodeManip.SetEnvVariables(prodPath), "Shots", "Templates",
-                    $"studioCamera{ProductionService.GetFileMainExt(prodPath, "LAYOUT")}"));
+                    $"IchigoCam{ProductionService.GetFileMainExt(prodPath, "LAYOUT")}"));
             }
             // Si on est en LIGHT, on ajoute le light studio
             if (deptUpper == "LIGHT")

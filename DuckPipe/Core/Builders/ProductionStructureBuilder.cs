@@ -38,7 +38,8 @@ namespace DuckPipe.Core
             {
                 var categoryObj = new Dictionary<string, object>
                 {
-                    ["dlv"] = new Dictionary<string, object>()
+                    ["dlv"] = new Dictionary<string, object>(),
+                    [category.Key == "Shots" || category.Key == "Sequences" ? "Blast" : "Look"] = new Dictionary<string, object>()
                 };
 
                 var worksDict = new Dictionary<string, object>();
@@ -94,9 +95,9 @@ namespace DuckPipe.Core
 
             // STUDIO CAM FOR LAYOUT
             string templateScenePath = Path.Combine(prodPath, "Shots", "Templates",
-                $"studioCamera{ProductionService.GetFileMainExt(prodPath, "Layout")}");
+                $"IchigoCam{ProductionService.GetFileMainExt(prodPath, "Layout")}");
             if (ProductionService.GetFileMainExt(prodPath, "Layout") == ".ma" && !File.Exists(templateScenePath))
-                MayaService.CreateBasicMaFile(templateScenePath, "studioCamera.ma");
+                MayaService.CreateBasicMaFile(templateScenePath, "IchigoCam.ma");
             if (ProductionService.GetFileMainExt(prodPath, "Layout") == ".blend" && !File.Exists(templateScenePath))
                 BlenderService.CreateBasicBlendFile(templateScenePath);
 
@@ -119,16 +120,18 @@ namespace DuckPipe.Core
                 "Assets/Templates",
                 "Shots/Templates",
                 "Shots/Sequences",
-                "Renders",
+                "Renders/Raw",
+                "Renders/Fx",
+                "Renders/Comp",
                 "IO/In",
                 "IO/Out",
                 "Dev/DangerZone",
                 "RnD",
                 "Preprod/Concept/Characters/Work",
-                "Preprod/Concept/Props/Work",
-                "Preprod/Concept/Environments/Work",
                 "Preprod/Concept/Characters/dlv",
+                "Preprod/Concept/Props/Work",
                 "Preprod/Concept/Props/dlv",
+                "Preprod/Concept/Environments/Work",
                 "Preprod/Concept/Environments/dlv",
                 "Preprod/Board/dlv",
                 "Preprod/Board/Work",

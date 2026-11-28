@@ -391,9 +391,26 @@ namespace DuckPipe.Forms.Builder.Tabs
                     flpDeptButton.Controls.Add(publishBtn);
                     Button EnsureBtn = CreateActionButton("Ensure Local Files", NodeManip.EnsureDependences, form, nodePath); //if user is grabbed
                     flpDeptButton.Controls.Add(EnsureBtn);
+                    if (nodePath.Contains("\\Shots\\Sequences\\"))
+                    {
+                        string sequencePath = nodePath.Substring(nodePath.IndexOf("\\Shots\\Sequences\\") + "\\Shots\\Sequences\\".Length);
+                        if (sequencePath.Split('\\').Length >= 6)
+                        {
+                            Button renderBtn = CreateActionButton("Upload Renders", NodeManip.CopyShotRenders, form, nodePath);
+                            flpDeptButton.Controls.Add(renderBtn);
+                            Button blastBtn = CreateActionButton("Upload Blast", NodeManip.CopyShotBlasts, form, nodePath);
+                            flpDeptButton.Controls.Add(blastBtn);
+                        }
+                    }
+                    // si Asset on ajoute un bouton pour copier les Look dans le dossier du serveur
+                    if (nodePath.Contains("\\Assets\\"))
+                    {
+                        Button lookBtn = CreateActionButton("Copy Looks", NodeManip.CopyAssetLooks, form, nodePath);
+                        flpDeptButton.Controls.Add(lookBtn);
+                    }
 
                 }
-                    
+
             }
             Button addBtn = CreateActionButton("Add Note", NodeManip.AddNote, form, nodePath);
             flpDeptButton.Controls.Add(addBtn);

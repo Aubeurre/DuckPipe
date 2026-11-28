@@ -258,6 +258,10 @@ namespace DuckPipe.Forms.Builder.NodeTab
             if (ctx.NodePath.Contains("\\Shots\\"))
                 DisplayPlayBlastPanel(ctx);
 
+            // Look panel si c'est un asset
+            if (ctx.NodePath.Contains("\\Assets\\"))
+                DisplayImagePanel(ctx);
+
             var tasksNode = jsonNode?["Tasks"];
             if (tasksNode is null)
             {

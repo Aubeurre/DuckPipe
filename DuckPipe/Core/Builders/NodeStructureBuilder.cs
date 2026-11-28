@@ -62,6 +62,8 @@ namespace DuckPipe.Core.Builders
                 string onlyShotName = nodeName.Split('-')[1];
                 string cleanPath = Path.Combine(Path.GetDirectoryName(nodePath), onlyShotName);
                 Directory.CreateDirectory(cleanPath);
+                string sequenceName = Path.GetFileName(Path.GetDirectoryName(nodePath));
+                Directory.CreateDirectory(Path.Combine(prodPath, "Renders", sequenceName, onlyShotName));
                 string jsonPath = CreateShotJson(rootPath, cleanPath, structure, nodeName, Description, rangeIn, rangeOut);
 
                 foreach (var kvp in structure.Structure)
@@ -78,6 +80,7 @@ namespace DuckPipe.Core.Builders
             {
                 string cleanPath = Path.Combine(Path.GetDirectoryName(nodePath), nodeName);
                 Directory.CreateDirectory(cleanPath);
+                Directory.CreateDirectory(Path.Combine(prodPath, "Renders", nodeName));
                 CreateSeqJson(rootPath, cleanPath, structure, nodeName, Description);
 
                 foreach (var kvp in structure.Structure)

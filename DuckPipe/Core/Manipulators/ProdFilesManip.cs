@@ -212,6 +212,55 @@ namespace DuckPipe.Core.Manipulators
                 LogService.EchoInfoLog("Fichiers mis à jour :\n" + string.Join("\n", changedFiles));
         }
 
+        public static void SafeCopyFolderNasToNas(string source, string destination, int retry = 3)
+        {
+            for (int attempt = 1; attempt <= retry; attempt++)
+            {
+                try
+                {
+                    if (!Directory.Exists(source))
+                        throw new DirectoryNotFoundException($"Source folder not found: {source}");
+
+                    Directory.CreateDirectory(destination);
+
+                    ProcessStartInfo psi = new ProcessStartInfo
+                    {
+                        FileName = "robocopy",
+                        Arguments = $"\"{source}\" \"{destination}\" /E /Z /R:3 /W:2 /NFL /NDL /NP",
+                        RedirectStandardOutput = true,
+                        UseShellExecute = false,
+                        CreateNoWindow = true
+                    };
+
+                    using Process proc = Process.Start(psi);
+
+                    while (!proc.StandardOutput.EndOfStream)
+                    {
+                        string line = proc.StandardOutput.ReadLine();
+                        if (!string.IsNullOrWhiteSpace(line))
+                            LogService.EchoLog(line);
+                    }
+
+                    proc.WaitForExit();
+
+                    if (proc.ExitCode >= 8)
+                        throw new Exception($"Robocopy failed with code {proc.ExitCode}");
+
+                    LogService.EchoSuccessLog($"NAS folder copy complete → {destination}");
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    LogService.EchoLog($"NAS folder copy failed attempt {attempt}: {ex.Message}");
+
+                    if (attempt == retry)
+                        throw;
+
+                    Thread.Sleep(2000);
+                }
+            }
+        }
+
 
         public static void SafeCopyNasToNas(string source, string destination, int retry = 3)
         {

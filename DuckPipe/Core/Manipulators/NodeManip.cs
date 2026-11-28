@@ -216,12 +216,13 @@ namespace DuckPipe.Core.Manipulator
         {
             var result = new List<AllPbPath>();
 
-            string folder = Path.Combine(path, "dlv");
+            string folder = Path.Combine(path, "Look");
+            LogService.EchoInfoLog($"Recherche d'images dans le dossier : {folder}");
 
             if (!Directory.Exists(folder))
                 return result;
 
-            var validExtensions = new[] { ".png", ".jpg" };
+            var validExtensions = new[] { ".png", ".jpg", ".PNG", ".JPG", ".MP4" };
 
             foreach (var file in Directory.GetFiles(folder))
             {
@@ -621,6 +622,13 @@ namespace DuckPipe.Core.Manipulator
             File.Copy(nodejsonPath, tempNodejsonPath, true);
             LogService.EchoInfoLog($"Fichier copié en local :\n{tempNodelPath}");
 
+            // Création des dossiers locaux
+            Directory.CreateDirectory(Path.Combine(GetTempPath(ctx.NodeRoot), "dlv"));
+            if (ctx.NodeType == "Shots")
+                Directory.CreateDirectory(Path.Combine(GetTempPath(ctx.NodeRoot), "blasts"));
+            else if (ctx.NodeType == "Asset")
+                Directory.CreateDirectory(Path.Combine(GetTempPath(ctx.NodeRoot), "Look"));
+
             EnsureDependences(nodePath, form);
             LogService.EchoSuccessLog($"Node grabbed : {ctx.File}");
 
@@ -851,6 +859,86 @@ start """" ""{fileToOpen}""
                 LogService.EchoLog($"Please Grab Node First");
             }
         }
+
+        public static void CopyShotBlasts(string nodePath, AssetManagerForm form)
+        {
+            var ctx = ExtractNodeContext(nodePath);
+            string localDlv = GetTempPath(Path.Combine(ctx.NodeRoot, "blasts"));
+            string shotName = Path.GetFileName(ctx.NodeRoot);
+            string sequenceName = Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(ctx.NodeRoot)));
+            string shotShortName = shotName.Split('-').Last();
+            string serverBlasts = Path.Combine(ctx.NodeRoot, "Blast");
+            LogService.EchoInfoLog($"Local DLV path : {localDlv}");
+            LogService.EchoInfoLog($"Server blasts path : {serverBlasts}");
+            if (!Directory.Exists(localDlv))
+            {
+                LogService.EchoInfoLog($"Dossier DLV local introuvable : {localDlv}");
+                LogService.EchoInfoLog($"Creation du dossier DLV local : {localDlv}");
+                Directory.CreateDirectory(localDlv);
+            }
+            if (!Directory.Exists(serverBlasts))
+            {
+                LogService.EchoInfoLog($"Dossier Blasts serveur introuvable : {serverBlasts}");
+                LogService.EchoInfoLog($"Creation du dossier Blasts serveur : {serverBlasts}");
+                Directory.CreateDirectory(serverBlasts);
+            }
+            LogService.EchoInfoLog($"Copying blasts from local DLV to server Blasts...\nFrom: {localDlv}\nTo: {serverBlasts}");
+            ProdFilesManip.SafeCopyFolderNasToNas(localDlv, serverBlasts);
+        }
+
+
+        public static void CopyShotRenders(string nodePath, AssetManagerForm form)
+        {
+            var ctx = ExtractNodeContext(nodePath);
+            string localDlv = GetTempPath(Path.Combine(ctx.NodeRoot, "dlv", "renders"));
+            string shotName = Path.GetFileName(ctx.NodeRoot);
+            string sequenceName = Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(ctx.NodeRoot)));
+            string shotShortName = shotName.Split('-').Last();
+
+            string serverRenders = Path.Combine(UserConfig.GetServerBasePath(), ctx.ProdName, "Renders", sequenceName, shotShortName);
+            LogService.EchoInfoLog($"Local DLV path : {localDlv}");
+            LogService.EchoInfoLog($"Server renders path : {serverRenders}");
+
+            if (!Directory.Exists(localDlv))
+            {
+                LogService.EchoInfoLog($"Dossier DLV local introuvable : {localDlv}");
+                LogService.EchoInfoLog($"Creation du dossier DLV local : {localDlv}");
+                Directory.CreateDirectory(localDlv);
+            }
+            if (!Directory.Exists(serverRenders))
+            {
+                LogService.EchoInfoLog($"Dossier Renders serveur introuvable : {serverRenders}");
+                LogService.EchoInfoLog($"Creation du dossier Renders serveur : {serverRenders}");
+                Directory.CreateDirectory(serverRenders);
+            }
+            LogService.EchoInfoLog($"Copying renders from local DLV to server Renders...\nFrom: {localDlv}\nTo: {serverRenders}");
+            ProdFilesManip.SafeCopyFolderNasToNas(localDlv, serverRenders);
+        }
+
+        public static void CopyAssetLooks(string nodePath, AssetManagerForm form)
+        {
+            var ctx = ExtractNodeContext(nodePath);
+            string localDlv = GetTempPath(Path.Combine(ctx.NodeRoot, "look"));
+            string assetName = Path.GetFileName(ctx.NodeRoot);
+            string serverLooks = Path.Combine(ctx.NodeRoot, "Look");
+            LogService.EchoInfoLog($"Local DLV path : {localDlv}");
+            LogService.EchoInfoLog($"Server looks path : {serverLooks}");
+            if (!Directory.Exists(localDlv))
+            {
+                LogService.EchoInfoLog($"Dossier DLV local introuvable : {localDlv}");
+                LogService.EchoInfoLog($"Creation du dossier DLV local : {localDlv}");
+                Directory.CreateDirectory(localDlv);
+            }
+            if (!Directory.Exists(serverLooks))
+            {
+                LogService.EchoInfoLog($"Dossier Looks serveur introuvable : {serverLooks}");
+                LogService.EchoInfoLog($"Creation du dossier Looks serveur : {serverLooks}");
+                Directory.CreateDirectory(serverLooks);
+            }
+            LogService.EchoInfoLog($"Copying looks from local DLV to server Looks...\nFrom: {localDlv}\nTo: {serverLooks}");
+            ProdFilesManip.SafeCopyFolderNasToNas(localDlv, serverLooks);
+        }
+
         #endregion
 
 

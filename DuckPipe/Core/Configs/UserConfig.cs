@@ -11,10 +11,10 @@ namespace DuckPipe.Core.Config
     public class UserConfig
     {
         public string User { get; set; } = Environment.UserName;
-        public string ServerBasePath { get; set; } = @"I:\PROD\";
-        public string LocalBasePath { get; set; } = @"D:\ICHIGO\PROD\";  //Path.Combine(Path.GetTempPath(), "DuckPipe");
-        public string MayaLocation { get; set; } = @"C:\Program Files\Autodesk\Maya2025\";
-        public string BlenderLocation { get; set; } = @"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe";
+        public string ServerBasePath { get; set; } = @"I:\PROD\     SetIciLeCheminDuServeur";
+        public string LocalBasePath { get; set; } = @"D:\ICHIGO\PROD\     setupIciLeCheminLocalQueTuVeux";  //Path.Combine(Path.GetTempPath(), "DuckPipe");
+        public string MayaLocation { get; set; } = @"C:\Program Files\Autodesk\Maya2025\     SetIciLeCheminDeMayaJusquALaVersion";
+        public string BlenderLocation { get; set; } = @"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe     SetIciLeCheminDeBlenderJusquALExe";
         public string HoudiniLocation { get; set; } = @"None";
         public string PhotoshopLocation { get; set; } = @"None";
         public string NukeLocation { get; set; } = @"None";
